@@ -10,9 +10,9 @@ from dslr.visual.scatter_plot import scatter_plot
 from dslr.visual.pair_plot import pair_plot
 
 
-
 class DSLR:
-    def __init__(self, trainpath: str = "data/datasets/dataset_train.csv", testpath: str = "data/datasets/dataset_test.csv"):
+    def __init__(self, trainpath: str = "data/datasets/dataset_train.csv",
+                 testpath: str = "data/datasets/dataset_test.csv"):
         self.trainpath = trainpath
         self.testpath = testpath
 
@@ -25,14 +25,11 @@ class DSLR:
     def describe(self) -> None:
         describe(parser(self.trainpath))
 
-
     def histogram(self) -> None:
         histogram(parser(self.trainpath))
 
-
     def scatter_plot(self) -> None:
         scatter_plot(parser(self.trainpath))
-
 
     def pair_plot(self) -> None:
         pair_plot(parser(self.trainpath))
