@@ -1,13 +1,15 @@
 
 import fire
 
-from dslr.logistique.regression import AlgoDG, predict  # noqa
+from dslr.logistique.logreg_predict import logreg_predict
+from dslr.logistique.logreg_train import logreg_train
 from dslr.parsing.parser import parser
 from dslr.visual.describe import describe
-from dslr.logistique.normaliser import normalise
 from dslr.visual.histogram import histogram
 from dslr.visual.scatter_plot import scatter_plot
 from dslr.visual.pair_plot import pair_plot
+
+WEIGHTS_PATH = "data/weights.json"
 
 
 class DSLR:
@@ -16,51 +18,39 @@ class DSLR:
         self.trainpath = trainpath
         self.testpath = testpath
 
-    def normalise(self, filepath: str = None):
-        path = filepath if filepath is not None else self.trainpath
-        normalise(parser(path))
+    @staticmethod
+    def _path(path, default) -> str:
+        """Toujours une chaîne : fire transforme "0" en int et open(0) lirait
+        le terminal."""
+        return str(path if path is not None else default)
 
 # ============================== visual =======================================
 
-    def describe(self) -> None:
-        describe(parser(self.trainpath))
+    def describe(self, dataset: str = None) -> None:
+        describe(parser(self._path(dataset, self.trainpath)))
 
-    def histogram(self) -> None:
-        histogram(parser(self.trainpath))
+    def histogram(self, dataset: str = None) -> None:
+        histogram(parser(self._path(dataset, self.trainpath)))
 
-    def scatter_plot(self) -> None:
-        scatter_plot(parser(self.trainpath))
+    def scatter_plot(self, dataset: str = None) -> None:
+        scatter_plot(parser(self._path(dataset, self.trainpath)))
 
-    def pair_plot(self) -> None:
-        pair_plot(parser(self.trainpath))
-
+    def pair_plot(self, dataset: str = None) -> None:
+        pair_plot(parser(self._path(dataset, self.trainpath)))
 
 # =========================== logreg_train ====================================
 
-    def logreg_train(self) -> None:  # a faire avec le dataset_train # noqa
-
-        data = parser(self.trainpath)
-
-        algo = AlgoDG(data)
-        algo.train()
+    def logreg_train(self, dataset: str = None, algo: str = "batch",
+                     weights: str = WEIGHTS_PATH) -> None:
+        students = parser(self._path(dataset, self.trainpath))
+        logreg_train(students, algo, self._path(weights, WEIGHTS_PATH))
 
 # ========================== logreg_predict ===================================
 
-    def logreg_predict(self) -> None:  # a faire avec le dataset_test
-        from dslr.logistique.regression import predict_data
-        from dslr.parsing.parser import parser
-        import csv
-
-        test_data = parser(self.trainpath)
-        predictions = predict_data(test_data, "batch_gd")
-
-        with open("houses.csv", "w", newline="\n") as f:
-            writer = csv.writer(f, lineterminator="\n")
-            writer.writerow(["Index", "Hogwarts House"])
-            for idx, prediction in enumerate(predictions):
-                writer.writerow([idx, prediction])
-
-        print("Fichier houses.csv généré avec succès!")
+    def logreg_predict(self, dataset: str = None,
+                       weights: str = WEIGHTS_PATH) -> None:
+        students = parser(self._path(dataset, self.testpath))
+        logreg_predict(students, self._path(weights, WEIGHTS_PATH))
 
 
 if __name__ == "__main__":
@@ -68,5 +58,7 @@ if __name__ == "__main__":
     r = "\033[31m\033[5m\033[1m"
     try:
         fire.Fire(DSLR)
+    except KeyboardInterrupt:
+        print(f"\n{r}[INTERRUPTED]{rs}")
     except Exception as e:
         print(f"{r}[ERROR]:{rs}" + "\n" + f"{e}")
