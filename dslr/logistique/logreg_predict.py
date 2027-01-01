@@ -4,6 +4,7 @@ import os
 
 from dslr.logistique.normaliser import build_matrix, check_columns, is_number
 from dslr.maths.logistic import hypothesis
+from dslr.parsing.utils import ft_len, ft_max
 
 
 # *****************************************************************************
@@ -21,7 +22,7 @@ def check_weights(weights: dict) -> None:
     if not thetas:
         raise ValueError("aucun θ")
     for theta in thetas.values():
-        if len(theta) != len(scaling) + 1:
+        if ft_len(theta) != ft_len(scaling) + 1:
             raise ValueError("θ de mauvaise taille")
         if not all(is_number(value) for value in theta):
             raise ValueError("θ invalide")
@@ -51,12 +52,13 @@ def load_weights(path: str) -> tuple[dict, dict]:
 
 def predict_house(x: list[float], thetas: dict[str, list[float]]) -> str:
     """La maison prédite est celle dont le classifieur est le plus sûr."""
-    return max(thetas, key=lambda house: hypothesis(thetas[house], x))
+    return ft_max(thetas, key=lambda house: hypothesis(thetas[house], x))
 
 
 def logreg_predict(
-    students: list[dict], weights_path: str, output_path: str = "houses.csv"
-) -> None:
+    students: list[dict], weights_path: str,
+    output_path: str = "data/houses.csv"
+        ) -> None:
     """Prédit la maison de chaque élève et écrit le fichier houses.csv."""
     scaling, thetas = load_weights(weights_path)
     if not students:

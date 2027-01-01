@@ -1,7 +1,9 @@
 # for ours project
-batch_gd.pkl
-mini_batch_gd.pkl
-stochastic_gd.pkl
+dataset_test.csv
+dataset_train.csv
+dataset_truth.csv
+datasets/
+weights.json
 houses.*
 
 # Byte-compiled / optimized / DLL files

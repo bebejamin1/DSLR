@@ -13,6 +13,7 @@ from dslr.logistique.normaliser import (
     compute_scaling,
 )
 from dslr.maths.logistic import cost
+from dslr.parsing.utils import ft_len
 from dslr.visual.utils import HOUSES
 
 
@@ -39,7 +40,7 @@ def compute_accuracy(
     for x, student in zip(X, students):
         if predict_house(x, thetas) == student["Hogwarts House"]:
             correct += 1
-    return 100 * correct / len(students)
+    return 100 * correct / ft_len(students)
 
 
 def print_report(costs: dict, accuracy: float, weights_path: str) -> None:

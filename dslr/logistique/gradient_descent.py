@@ -2,6 +2,7 @@
 import random
 
 from dslr.maths.logistic import gradient
+from dslr.parsing.utils import ft_len
 
 
 # *****************************************************************************
@@ -40,9 +41,10 @@ def shuffled_pass(
     learning_rate: float,
 ) -> list[float]:
     """Parcourt les élèves dans le désordre, un pas par paquet."""
-    order = list(range(len(X)))
+    m = ft_len(X)
+    order = list(range(m))
     random.shuffle(order)
-    for start in range(0, len(order), batch_size):
+    for start in range(0, m, batch_size):
         batch = order[start:start + batch_size]
         theta = step(
             theta,
@@ -59,7 +61,7 @@ def shuffled_pass(
 
 def batch_gd(X: list[list[float]], y: list[float]) -> list[float]:
     """Batch GD : un pas après avoir regardé tous les élèves."""
-    theta = [0.0] * len(X[0])
+    theta = [0.0] * ft_len(X[0])
     for _ in range(BATCH_EPOCHS):
         theta = step(theta, X, y, LEARNING_RATE)
     return theta
@@ -71,7 +73,7 @@ def batch_gd(X: list[list[float]], y: list[float]) -> list[float]:
 
 def stochastic_gd(X: list[list[float]], y: list[float]) -> list[float]:
     """Stochastic GD : un pas après chaque élève."""
-    theta = [0.0] * len(X[0])
+    theta = [0.0] * ft_len(X[0])
     for _ in range(STOCHASTIC_EPOCHS):
         theta = shuffled_pass(theta, X, y, 1, STOCHASTIC_LEARNING_RATE)
     return theta
@@ -83,7 +85,7 @@ def stochastic_gd(X: list[list[float]], y: list[float]) -> list[float]:
 
 def mini_batch_gd(X: list[list[float]], y: list[float]) -> list[float]:
     """Mini-batch GD : un pas après chaque petit groupe d'élèves."""
-    theta = [0.0] * len(X[0])
+    theta = [0.0] * ft_len(X[0])
     for _ in range(MINI_BATCH_EPOCHS):
         theta = shuffled_pass(theta, X, y, MINI_BATCH_SIZE, LEARNING_RATE)
     return theta
