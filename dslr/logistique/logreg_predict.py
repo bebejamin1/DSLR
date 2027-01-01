@@ -2,9 +2,15 @@
 import json
 import os
 
+import fire
+
 from dslr.logistique.normaliser import build_matrix, check_columns, is_number
 from dslr.maths.logistic import hypothesis
+from dslr.parsing.parser import parser
 from dslr.parsing.utils import ft_len, ft_max
+
+TEST_PATH = "data/datasets/dataset_test.csv"
+WEIGHTS_PATH = "data/weights.json"
 
 
 # *****************************************************************************
@@ -14,6 +20,7 @@ from dslr.parsing.utils import ft_len, ft_max
 def check_weights(weights: dict) -> None:
     """Vérifie qu'il y a une normalisation par matière et, pour chaque
     maison, un θ de la bonne taille (biais + une valeur par matière)."""
+
     scaling = weights["scaling"]
     thetas = weights["thetas"]
     for stats in scaling.values():
@@ -30,6 +37,7 @@ def check_weights(weights: dict) -> None:
 
 def load_weights(path: str) -> tuple[dict, dict]:
     """Recharge la normalisation et les θ produits par logreg_train."""
+
     if not os.path.isfile(path):
         raise FileNotFoundError(
             f"{path} introuvable : lancez logreg_train avant tout !"
@@ -52,6 +60,7 @@ def load_weights(path: str) -> tuple[dict, dict]:
 
 def predict_house(x: list[float], thetas: dict[str, list[float]]) -> str:
     """La maison prédite est celle dont le classifieur est le plus sûr."""
+
     return ft_max(thetas, key=lambda house: hypothesis(thetas[house], x))
 
 
@@ -60,6 +69,7 @@ def logreg_predict(
     output_path: str = "data/houses.csv"
         ) -> None:
     """Prédit la maison de chaque élève et écrit le fichier houses.csv."""
+
     scaling, thetas = load_weights(weights_path)
     if not students:
         raise ValueError("Aucun élève dans ce dataset")
@@ -77,5 +87,16 @@ def logreg_predict(
 # *                                main()                                     *
 # *                                                                           *
 
+def main(dataset: str = TEST_PATH, weights: str = WEIGHTS_PATH) -> None:
+    """python3 logreg_predict.py [dataset] [weights]."""
+
+    logreg_predict(parser(str(dataset)), str(weights))
+
+
 if __name__ == "__main__":
-    pass
+    try:
+        fire.Fire(main)
+    except KeyboardInterrupt:
+        print("\n[INTERRUPTED]")
+    except Exception as e:
+        print(f"[ERROR]:\n{e}")
