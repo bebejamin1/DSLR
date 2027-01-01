@@ -11,10 +11,10 @@ from dslr.visual.pair_plot import pair_plot
 
 WEIGHTS_PATH = "data/weights.json"
 
+
 # *****************************************************************************
 # *                                DSLR()                                     *
 # *                                                                           *
-
 
 class DSLR:
     def __init__(self, trainpath: str = "data/datasets/dataset_train.csv",

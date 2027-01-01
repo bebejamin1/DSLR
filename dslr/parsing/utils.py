@@ -5,6 +5,7 @@
 
 def ft_len(values) -> int:
     """Compte les éléments un par un."""
+
     count = 0
     for _ in values:
         count += 1
@@ -17,6 +18,7 @@ def ft_len(values) -> int:
 
 def ft_sum(values) -> float:
     """Additionne les éléments un par un."""
+
     total = 0
     for value in values:
         total += value
@@ -30,6 +32,7 @@ def ft_sum(values) -> float:
 def ft_max(values, key=None):
     """Plus grand élément ; avec key, celui pour lequel key(élément) est le
     plus grand."""
+
     if key is None:
         def key(value):
             return value
