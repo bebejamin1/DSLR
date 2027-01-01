@@ -53,7 +53,11 @@ class DSLR:
         logreg_predict(students, self._path(weights, WEIGHTS_PATH))
 
 
-def main() -> None:
+# *****************************************************************************
+# *                                main()                                     *
+# *                                                                           *
+
+if __name__ == "__main__":
     """Point d'entrée de la commande dslr et de python -m dslr."""
     rs = "\033[0m"
     r = "\033[31m\033[5m\033[1m"
@@ -63,7 +67,3 @@ def main() -> None:
         print(f"\n{r}[INTERRUPTED]{rs}")
     except Exception as e:
         print(f"{r}[ERROR]:{rs}" + "\n" + f"{e}")
-
-
-if __name__ == "__main__":
-    main()

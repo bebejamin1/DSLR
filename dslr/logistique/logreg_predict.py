@@ -71,3 +71,11 @@ def logreg_predict(
         for index, x in enumerate(X):
             f.write(f"{index},{predict_house(x, thetas)}\n")
     print(f"Prédictions écrites dans {output_path}")
+
+
+# *****************************************************************************
+# *                                main()                                     *
+# *                                                                           *
+
+if __name__ == "__main__":
+    pass

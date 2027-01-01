@@ -86,3 +86,11 @@ def logreg_train(
 
     save_weights(weights_path, scaling, thetas)
     print_report(costs, compute_accuracy(X, students, thetas), weights_path)
+
+
+# *****************************************************************************
+# *                                main()                                     *
+# *                                                                           *
+
+if __name__ == "__main__":
+    pass

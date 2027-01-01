@@ -55,7 +55,7 @@ def cost(theta: list[float], X: list[list[float]], y: list[float]) -> float:
 
 def gradient(
     theta: list[float], X: list[list[float]], y: list[float]
-) -> list[float]:
+            ) -> list[float]:
     """∂J/∂θj = 1/m * Σ (h(x) - y) * xj, pour chaque θj."""
     grad = [0.0] * ft_len(theta)
     for x, target in zip(X, y):
